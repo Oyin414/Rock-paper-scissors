@@ -12,13 +12,12 @@ const getComputerChoice = (arr) => {
     return choice[Math.floor(Math.random()*choice.length)]
 }
 const getHumanChoice = () => {
-    return prompt("'rock','paper' or 'scissors'?")}
+    return prompt("'rock','paper' or 'scissors'?").toLowerCase}
 
 
 const playRound = (humanChoice, computerChoice) => {
-   humanChoice = humanChoice.toLowerCase()
    let roundWin =` you win! ${humanScore++}`
-   let roundLose = `you lose! ${computerChoice++}`
+   let roundLose = `you lose! ${computerScore++}`
    let tie = `It's a tie`
    if (humanChoice === computerChoice){
     return tie
@@ -34,10 +33,19 @@ const playRound = (humanChoice, computerChoice) => {
 }
 const humanSelection = getHumanChoice();
 const computerSelection = getComputerChoice();
-console.log(playRound(humanSelection, computerSelection));
+playRound(humanSelection, computerSelection);
 
+function playGame(){
+    for(let i = 0;i<5;i++){
+    let humanselect = getHumanChoice();
+    let compselect = getComputerChoice();
 
+playRound(humanselect,compselect);
+console.log (`computerScore:${computerScore}, humanScore:${humanScore}`);
+    }
+}
+playGame();
 
-
+console.log(playGame())
 
 
