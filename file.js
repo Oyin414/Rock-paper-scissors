@@ -1,51 +1,129 @@
-/*
-Call getComputerChoice function
-- Put an array with 3 strings as parameter
-- Use math.random method with the math.floor method
-- multiply the arr.length with math.random to 
 
-*/
-let humanScore = 0
-let computerScore = 0
-const getComputerChoice = (arr) => {
-    let choice = ['rock', 'paper', 'scissors']
-    return choice[Math.floor(Math.random()*choice.length)]
+
+function game() {
+let playerScore = 0;
+let computerScore = 0;
+let moves = 0;
+
+function playGame() {
+ let btnRock = document.querySelector('.rock')
+ let btnPaper = document.querySelector('.paper')
+ let btnScissor = document.querySelector('.scissor')
+ let playerOptions = [btnRock, btnPaper, btnScissor]
+let computerOptions = ['rock', 'paper', 'scissors']
+
+
+playerOptions.forEach((option)=> {
+
+option.addEventListener('click', function() {
+let movesleft = document.querySelector('.movesleft')
+moves++
+movesleft.textContent = `${5 - moves} moves left`
+
+let computerOption = computerOptions[Math.floor(Math.random()*computerOptions.length)]
+
+winner(this.innerText, computerOption)
+
+if (moves === 5 ){
+   return gameOver(playerOptions,movesleft)
 }
-const getHumanChoice = () => {
-    return prompt("'rock','paper' or 'scissors'?").toLowerCase}
+})
 
+})
+}
 
-const playRound = (humanChoice, computerChoice) => {
-   let roundWin =` you win! ${humanScore++}`
-   let roundLose = `you lose! ${computerScore++}`
-   let tie = `It's a tie`
-   if (humanChoice === computerChoice){
-    return tie
-   }else if (humanChoice === 'rock' && computerChoice === 'scissors'){
-    return roundWin
-   } else if (humanChoice === 'scissors' && computerChoice === 'paper'){
-    return roundWin
-   } else if (humanChoice === 'paper' && computerChoice === 'rock'){
-    return roundWin
-   } else {
-    return roundLose
+const winner = (player, computer)=> {
+
+   let result = document.querySelector('.result')
+   let playerScoreBoard = document.querySelector('.p-count')
+   let computerScoreBoard = document.querySelector('.c-count')
+      player = player.toLowerCase();
+      computer = computer.toLowerCase();
+
+   if (player === computer){
+      result.textContent = 'Tie'
+   } 
+
+   else if (computer === 'paper'){
+      if (player === 'rock'){
+         computerScore++
+         result.textContent = 'You Lost!'
+         computerScoreBoard.textContent = computerScore
+      }else {
+         playerScore++
+         result.textContent = 'You Won!'
+         playerScoreBoard.textContent = playerScore
+      }
+   }
+
+   else if (computer === 'scissors'){
+      if (player === 'paper'){
+         computerScore++
+         result.textContent = 'You Lost!'
+         computerScoreBoard.textContent = computerScore
+      }else {
+         playerScore++
+         result.textContent = 'You Won!'
+         playerScoreBoard.textContent = playerScore
+      }
+   }
+   
+  else if (computer === 'rock'){
+      if (player === 'scissors'){
+         computerScore++
+         result.textContent = 'You Lost!'
+         computerScoreBoard.textContent = computerScore
+      }else {
+         playerScore++
+         result.textContent = 'You Won!'
+         playerScoreBoard.textContent = playerScore
+      }
    }
 }
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
-playRound(humanSelection, computerSelection);
 
-function playGame(){
-    for(let i = 0;i<5;i++){
-    let humanselect = getHumanChoice();
-    let compselect = getComputerChoice();
+function gameOver(playerOptions,movesleft){
+ let move = document.querySelector('.move')
+let result = document.querySelector('.result')
+let reloadBtn = document.querySelector('.reload')
 
-playRound(humanselect,compselect);
-console.log (`computerScore:${computerScore}, humanScore:${humanScore}`);
+  playerOptions.forEach(option => {
+            option.style.display = 'none';
+        })
+
+move.textContent = "Game Over!"
+movesleft.style.display = 'none';
+
+ if (playerScore > computerScore) {
+            result.style.fontSize = '2rem';
+            result.innerText = 'You Won The Game'
+            result.style.color = '#308D46';
+        }
+    else if (computerScore > playerScore){
+             result.style.fontSize = '2rem';
+             result.innerText = 'You Lost The Game'
+             result.style.color = 'red';
     }
-}
-playGame();
+    else if (playerScore === computerScore){
+            result.style.fontSize = '2rem';
+            result.innerText = 'Tie'
+            result.style.color = 'grey';
+    }
+     
+      reloadBtn.innerText = 'Restart';
+        reloadBtn.style.display = 'flex'
+        reloadBtn.addEventListener('click', () => {
+            window.location.reload();
+        })
 
-console.log(playGame())
+}
+
+
+
+
+playGame()
+
+}
+
+game()
 
 
